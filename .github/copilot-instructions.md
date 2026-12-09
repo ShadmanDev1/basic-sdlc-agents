@@ -1,7 +1,7 @@
 # Project Instructions
 
 ## Stack (fixed - do not change without an ADR)
-- Backend `backend/`: Python 3.11+, Flask, SQLAlchemy, Alembic, Flask-JWT-Extended, pytest, ruff.
+- Backend `backend/`: Python 3.11+, Flask, SQLAlchemy, Alembic, Flask-JWT-Extended, pytest, ruff, Marshmallow.
 - Frontend `frontend/`: React 18, Vite, TypeScript, SASS modules, Tailwind CSS, Tanstack react, Vitest + React Testing Library, ESLint/Prettier, pnpm.
 - Database: SQLite for dev and test. It will be located in the `db/` directory.
 - All the api are builded first in the backend with pytghon flask framework and then the frontend will call REST api directly.
@@ -13,8 +13,7 @@
 2. `docs/analysis.md`
 3. `docs/ARCHITECTURE.md` and `docs/adr/*.md`
 4. `docs/plan.md` (roadmap index, module status, dependencies, estimates, and links)
-5. `docs/modules/<module>.md` (canonical module scope and implementation checklist)
-6. `docs/tickets/Ticket-*.md` (concise tracker payload linking to the canonical module spec)
+5. `docs/tickets/Ticket-*.md` (concise tracker payload linking to the canonical module spec)
 
 The plan summarizes module work; do not copy the full module specification into
 the plan or ticket. Update the module specification first, then its plan summary
@@ -30,7 +29,7 @@ If code and docs disagree, stop and ask the user. Never silently "fix" the docs.
 - Commit messages follow Conventional Commits: `feat(accounts): ...`, `fix(auth): ...`, `test(transfers): ...`, `docs: ...`, `ci: ...`.
 - No secrets in code. Use `.env.example` with placeholder values.
 - Do not commit any secrets or credentials to the repo. Use environment variables for sensitive information.
-- Keep modules `PROPOSED` until the user approves their scope; mark approved
+- Keep tickets `PROPOSED` until the user approves their scope; mark approved
   work `IN PROGRESS` in the plan and module specification. When implementation
   is verified and accepted, mark it `DONE` and update its ticket with
   completion notes. Plan approval alone does not mean implementation is
