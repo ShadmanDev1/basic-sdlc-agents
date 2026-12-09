@@ -2,7 +2,7 @@
 
 ## Stack (fixed - do not change without an ADR)
 - Backend `backend/`: Python 3.11+, Flask, SQLAlchemy, Alembic, Flask-JWT-Extended, pytest, ruff, Marshmallow.
-- Frontend `frontend/`: React 18, Vite, TypeScript, SASS modules, Tailwind CSS, Tanstack react, Vitest + React Testing Library, ESLint/Prettier, pnpm.
+- Frontend `frontend/`: React 18, Vite, TypeScript, SASS modules, Tailwind CSS, Tanstack, Vitest + React Testing Library, ESLint/Prettier, pnpm, Playwrite.
 - Database: SQLite for dev and test. It will be located in the `db/` directory.
 - All the api are builded first in the backend with pytghon flask framework and then the frontend will call REST api directly.
 - API: REST under `/api/*`.
@@ -12,17 +12,19 @@
 1. `docs/requirements.md`
 2. `docs/analysis.md`
 3. `docs/ARCHITECTURE.md` and `docs/adr/*.md`
-4. `docs/plan.md` (roadmap index, module status, dependencies, estimates, and links)
-5. `docs/tickets/Ticket-*.md` (concise tracker payload linking to the canonical module spec)
+4. `docs/plan.md` (roadmap index, ticket status, dependencies, estimates, and links)
+5. `docs/tickets/Ticket-*.md` (the single canonical, detailed ticket specification)
 
-The plan summarizes module work; do not copy the full module specification into
-the plan or ticket. Update the module specification first, then its plan summary
-and ticket payload.
+Each ticket has exactly one canonical `Ticket-*.md` file containing its full
+specification. Do not create a separate `M01-*` specification or a second local
+tracker-payload file. Keep `docs/plan.md` concise; update the canonical ticket
+file first, then its plan summary. Derive any external tracker description from
+the canonical file and record its ID and URL in that same file.
 If code and docs disagree, stop and ask the user. Never silently "fix" the docs.
 
 ## Engineering rules
 - TDD: write or extend tests first, implement, then run `pytest` (backend) and `pnpm test` (frontend) until green.
-- Touch only files that belong to the module named in the current ticket. If you must touch something else, say so first and get the confirmation from the user.
+- Touch only files that belong to the tickets named in the current ticket. If you must touch something else, say so first and get the confirmation from the user.
 - All the rest api will be implemented in the backedn by the python flask framework with the proper authentication and authorization.
 - All the rest api except register, login, refresh token, reset/forgot password and verify email will be protected by the JWT access token.
 - Transfers must be atomic (single DB transaction) and idempotent (client-supplied `idempotency_key`).
@@ -30,10 +32,10 @@ If code and docs disagree, stop and ask the user. Never silently "fix" the docs.
 - No secrets in code. Use `.env.example` with placeholder values.
 - Do not commit any secrets or credentials to the repo. Use environment variables for sensitive information.
 - Keep tickets `PROPOSED` until the user approves their scope; mark approved
-  work `IN PROGRESS` in the plan and module specification. When implementation
-  is verified and accepted, mark it `DONE` and update its ticket with
-  completion notes. Plan approval alone does not mean implementation is
-  complete.
+  work `TODO` in the plan and canonical ticket file. Mark it `IN PROGRESS` when
+  implementation starts. When implementation is verified and accepted, mark it
+  `DONE` and update the ticket with completion notes. Plan approval alone does
+  not approve individual ticket scopes or mean implementation is complete.
 - Do not change the database schema without an ADR. If you need to, write an ADR first and get it approved.
 - Do not alter the requirements or architecture without an ADR. If you need to, write an ADR first and get it approved.
 - If you need to change the frontend stack (e.g., add a new library), write an ADR first and get it approved.
