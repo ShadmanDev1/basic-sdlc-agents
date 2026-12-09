@@ -45,7 +45,8 @@ backend/
 ├── tests/
 │   ├── conftest.py
 │   └── test_<feature>.py
-├── pyproject.toml
+├── requirements.txt       # pinned production dependencies
+├── requirements-dev.txt   # pinned development dependencies
 └── .env.example
 
 db/

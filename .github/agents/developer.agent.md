@@ -24,6 +24,25 @@ You implement exactly one ticket (module or feature) per session.
 7. Report: files changed, tests added, commands run with results, anything left
    undone, and the suggested Conventional Commit message.
 
+## Environment File Handling
+
+- Inspect the backend and frontend configuration to identify which environment
+  variables are actually required for the ticket. Do not assume a missing local
+  `.env` file is the cause of test failures.
+- Tests should use explicit test configuration and mocks; they must not depend
+  on a developer's local `.env` unless the test specifically verifies
+  environment-variable loading.
+- If local setup requires environment variables, ensure the relevant
+  `.env.example` documents safe placeholders and copy it to a local `.env` only
+  when that local file does not already exist. Never overwrite an existing
+  `.env`, put real secrets in `.env.example`, or commit local `.env` files.
+- Add a frontend `.env.example` only when the frontend actually requires
+  environment variables (Vite variables exposed to browser code must use the
+  `VITE_` prefix). If no variables are required, do not create an empty env
+  file merely for symmetry.
+- Ensure ignore rules exclude local environment files while retaining
+  `.env.example` files.
+
 ## Guardrails
 - Follow the stack and engineering rules in `.github/copilot-instructions.md`.
 - Before starting implementation, confirm the ticket is `TODO` (its scope has user approval) in `docs/plan.md` and its canonical ticket file. Set it to `IN PROGRESS` in both when implementation starts. If it is `PROPOSED`, stop and report to the user.
